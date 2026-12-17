@@ -1,0 +1,23 @@
+/dts-v1/;
+/plugin/;
+/* LED HG680P (TWCITV086-D-DW): 2 lampu, masing-masing hijau+merah dalam satu wadah. Sudah dites.
+   Lampu power (GPIOAO): hijau GPIOAO_9, merah GPIOAO_5
+   Lampu net   (GPIOH) : hijau GPIOH_8,  merah GPIOH_9
+   (Device tree Android menamai keduanya terbalik; di sini mengikuti keinginan pemilik.)
+   Merah power: menyala terus selama hidup. Kedua merah: menyala saat kernel crash (panic).
+   Hijau power: berkedip mengikuti beban CPU. Hijau net: berkedip saat ada data WiFi (aturan udev).
+   0x15 = bank periph (bank@4b0), 0x64 = bank AO (bank@14) pada meson-gxl-s905x-p212.dtb */
+/ {
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			leds-hg680p {
+				compatible = "gpio-leds";
+				power-hijau { label = "hg680p:green:power"; gpios = <0x64 9 0>; linux,default-trigger = "activity"; };
+				power-merah { label = "hg680p:red:power"; gpios = <0x64 5 0>; default-state = "on"; panic-indicator; };
+				net-hijau { label = "hg680p:green:net"; gpios = <0x15 24 0>; default-state = "off"; };
+				net-merah { label = "hg680p:red:net"; gpios = <0x15 25 0>; default-state = "off"; panic-indicator; };
+			};
+		};
+	};
+};

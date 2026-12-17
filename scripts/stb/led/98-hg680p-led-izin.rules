@@ -1,0 +1,2 @@
+# Izinkan grup gpio (user bagus) mengatur LED HG680P tanpa root
+ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="hg680p:*", RUN+="/bin/sh -c 'cd /sys%p && for f in brightness trigger device_name link tx rx interval delay_on delay_off; do [ -e $$f ] && chgrp gpio $$f && chmod g+w $$f; done; true'"

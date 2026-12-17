@@ -52,6 +52,7 @@ Artinya SoC hidup dan membaca awal bootloader di eMMC, lalu macet karena kelanju
 | `scripts/pi/pantau-usb.sh` | Pantau apakah STB muncul sebagai perangkat USB |
 | `scripts/stb/perbaiki-bootloader-emmc.sh` | Tulis ulang bootloader eMMC, dijalankan di STB |
 | `scripts/stb/bangun-wifi-8189fs.sh` | Bangun dan pasang driver WiFi, dijalankan di STB |
+| `scripts/stb/led/` | Mengaktifkan 2 lampu LED depan, dijalankan di STB |
 | `bootloader/u-boot-hg680p-sd.bin` | Bootloader HG680P yang terbukti jalan |
 | `emmc/` | Cadangan eMMC asli unit ini, baca `emmc/README.md` sebelum memakainya |
 | `log/` | Contoh log saat macet, saat berhasil, dan saat normal |
@@ -155,6 +156,35 @@ ssh root@IP-STB
 ```
 
 Password awalnya `1234` dan wajib diganti saat login pertama.
+
+## Langkah 6 (opsional): lampu LED
+
+Device tree `p212` bawaan Armbian tidak mengenal LED STB ini, jadi lampu hanya menyala diam. Pin-nya diambil dari device tree Android asli yang masih tersimpan di eMMC, lalu dites satu per satu:
+
+| Lampu | Hijau | Merah |
+|---|---|---|
+| Power | `GPIOAO_9` | `GPIOAO_5` |
+| Net | `GPIOH_8` | `GPIOH_9` |
+
+Kedua warna ada dalam satu wadah lampu. Device tree Android menamai kedua lampu terbalik dari tabel di atas, yang mengikuti letak di casing.
+
+Hasil setelah dipasang:
+
+- Lampu power: merah menyala terus, hijau berkedip mengikuti beban CPU
+- Lampu net: hijau berkedip saat ada data WiFi
+- Saat kernel crash: kedua merah menyala
+
+```bash
+cd Stb-hg60p/scripts/stb/led
+sudo bash pasang-led.sh
+sudo reboot
+```
+
+Skrip ini membuat salinan device tree dengan tambahan LED (`meson-gxl-s905x-p212-hg680p.dtb`) dan mengarahkan boot ke sana. Device tree asli tidak diubah, dan pengaturan boot lama disimpan dengan akhiran `.sebelum-led`. Untuk membatalkan: `sudo bash pasang-led.sh --batal`, lalu reboot.
+
+Pola kedip dipulihkan saat boot oleh layanan `armbian-led-state`, yang **menyimpan status LED terakhir setiap kali STB dimatikan**. Kalau LED diubah manual lalu STB dimatikan, ubahan itulah yang dipakai berikutnya. Untuk kembali ke pola di atas, jalankan lagi `pasang-led.sh`.
+
+Setelah update kernel, cek `/boot/uEnv.txt` dan `/boot/extlinux/extlinux.conf` masih menunjuk ke `meson-gxl-s905x-p212-hg680p.dtb`, lalu jalankan lagi `pasang-led.sh` supaya device tree-nya dibuat ulang dari versi baru.
 
 ## Supaya tidak brick lagi
 

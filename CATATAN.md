@@ -33,6 +33,10 @@ Chip eMMC-nya sendiri sehat: `life_time` 0x01 0x01 dan `pre_eol_info` 0x01, kedu
 | 06:04 | Dinyalakan lagi setelah dimatikan, tanpa LAN: boot normal, WiFi konek sendiri |
 | 06:15 | Dicek lewat SSH: bootloader eMMC masih cocok, internet jalan, suhu 45°C, tidak ada error I/O |
 
+## LED (ditambahkan kemudian)
+
+Pin diambil dari device tree Android di eMMC (offset 40 MB, varian `gxl_p212_2gs`, node `/ledlight`), lalu dites satu per satu. Armbian memulihkan status LED lewat `armbian-led-state`, yang sempat membuat hasil tes ikut tersimpan dan muncul lagi setelah reboot. Aturan udev awal juga gagal karena `$` harus ditulis `$$` di dalam aturan udev.
+
 ## Pelajaran
 
 - Image Armbian ophub untuk S905X tidak berisi bootloader. Ia mengandalkan bootloader di eMMC, jadi tidak menolong kalau bootloader itu rusak.
