@@ -53,6 +53,7 @@ Artinya SoC hidup dan membaca awal bootloader di eMMC, lalu macet karena kelanju
 | `scripts/stb/perbaiki-bootloader-emmc.sh` | Tulis ulang bootloader eMMC, dijalankan di STB |
 | `scripts/stb/bangun-wifi-8189fs.sh` | Bangun dan pasang driver WiFi, dijalankan di STB |
 | `bootloader/u-boot-hg680p-sd.bin` | Bootloader HG680P yang terbukti jalan |
+| `emmc/` | Cadangan eMMC asli unit ini, baca `emmc/README.md` sebelum memakainya |
 | `log/` | Contoh log saat macet, saat berhasil, dan saat normal |
 | `CATATAN.md` | Kronologi dan analisis perbaikan |
 
