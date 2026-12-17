@@ -30,6 +30,8 @@ Chip eMMC-nya sendiri sehat: `life_time` 0x01 0x01 dan `pre_eol_info` 0x01, kedu
 | 05:33 | Bootloader eMMC ditulis ulang, reboot tanpa short berhasil |
 | 05:54 | Driver 8189fs selesai dibangun |
 | 05:56 | Reboot: WiFi konek otomatis dan SSH terjangkau dalam sekitar 45 detik |
+| 06:04 | Dinyalakan lagi setelah dimatikan, tanpa LAN: boot normal, WiFi konek sendiri |
+| 06:15 | Dicek lewat SSH: bootloader eMMC masih cocok, internet jalan, suhu 45°C, tidak ada error I/O |
 
 ## Pelajaran
 
@@ -37,7 +39,6 @@ Chip eMMC-nya sendiri sehat: `life_time` 0x01 0x01 dan `pre_eol_info` 0x01, kedu
 - Bootloader yang rusak sebagian lebih menyulitkan daripada yang kosong, karena ROM tetap menganggapnya sah dan tidak beralih ke microSD atau USB.
 - Bersihkan log UART dulu sebelum menilai hasil short.
 - Short paling mudah dilakukan saat STB sudah menyala, karena STB restart sendiri tiap 5 detik.
-- Satu tes yang belum tercatat: menyalakan STB dari keadaan mati total setelah semua kabel dilepas.
 
 ## Data teknis
 
