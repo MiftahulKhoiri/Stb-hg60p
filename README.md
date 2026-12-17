@@ -53,6 +53,7 @@ Artinya SoC hidup dan membaca awal bootloader di eMMC, lalu macet karena kelanju
 | `scripts/stb/perbaiki-bootloader-emmc.sh` | Tulis ulang bootloader eMMC, dijalankan di STB |
 | `scripts/stb/bangun-wifi-8189fs.sh` | Bangun dan pasang driver WiFi, dijalankan di STB |
 | `scripts/stb/led/` | Mengaktifkan 2 lampu LED depan, dijalankan di STB |
+| `scripts/stb/tingkatkan-stb.sh` | Perawatan setelah pulih: hemat microSD, penjaga anti-brick, eMMC sebagai data |
 | `bootloader/u-boot-hg680p-sd.bin` | Bootloader HG680P yang terbukti jalan |
 | `emmc/` | Cadangan eMMC asli unit ini, baca `emmc/README.md` sebelum memakainya |
 | `log/` | Contoh log saat macet, saat berhasil, dan saat normal |
@@ -186,11 +187,33 @@ Pola kedip dipulihkan saat boot oleh layanan `armbian-led-state`, yang **menyimp
 
 Setelah update kernel, cek `/boot/uEnv.txt` dan `/boot/extlinux/extlinux.conf` masih menunjuk ke `meson-gxl-s905x-p212-hg680p.dtb`, lalu jalankan lagi `pasang-led.sh` supaya device tree-nya dibuat ulang dari versi baru.
 
+## Langkah 7 (disarankan): perawatan dan pengaman
+
+```bash
+cd Stb-hg60p/scripts/stb
+sudo bash tingkatkan-stb.sh
+sudo reboot
+```
+
+Aman dijalankan ulang. Yang dilakukan:
+
+| Bagian | Isi |
+|---|---|
+| Hemat microSD | Mengaktifkan swap zram dan log di RAM (`armbian-zram-config`, `armbian-ramlog`) |
+| Anti-brick | Memblokir `armbian-install` dan `armbian-ddbr` lewat `/usr/local/sbin`, karena keduanya menulis ke eMMC |
+| Update kernel | Layanan `hg680p-cek-boot` membangun ulang driver WiFi saat boot kalau kernel berganti (butuh LAN berinternet) |
+| Bersih-bersih | Mematikan Bluetooth (chipnya tidak ada), `rpcbind`, dan `nfs-blkmap`, mode teks sebagai bawaan, nama host `stb` |
+| eMMC | Membuat partisi data `emmc-data` di `/mnt/emmc` mulai **1 GiB**, hanya kalau eMMC belum punya partisi dan bootloadernya dikenali |
+
+Partisi eMMC sengaja dimulai di 1 GiB. Selain bootloader di 4 MiB pertama, U-Boot bawaan masih membaca device tree di sekitar 37-100 MiB dan pengaturannya di sekitar 628 MiB. Partisi yang menimpa area itu bisa membuat STB brick lagi.
+
+`armbian-update` aman dipakai dari microSD: ia tidak menyentuh eMMC dan memulihkan device tree LED. Setelah update kernel, sambungkan LAN supaya driver WiFi bisa dibangun ulang otomatis.
+
 ## Supaya tidak brick lagi
 
 - MicroSD harus tetap terpasang. eMMC hanya berisi bootloader.
 - Jangan membuat partisi eMMC di dalam 4 MB pertama. Banyak alat partisi memulai di 1 MB secara bawaan, dan itulah yang merusak unit ini.
-- Jangan menjalankan `armbian-install` tanpa rencana. Ada [laporan HG680P](https://github.com/ophub/amlogic-s9xxx-armbian/issues/262) yang tidak bisa boot tanpa SD card setelahnya.
+- Jangan menjalankan `armbian-install` tanpa rencana (diblokir oleh `tingkatkan-stb.sh`). Ada [laporan HG680P](https://github.com/ophub/amlogic-s9xxx-armbian/issues/262) yang tidak bisa boot tanpa SD card setelahnya.
 - Setelah update kernel, sambungkan LAN dan jalankan lagi skrip WiFi.
 
 ## Mengatasi masalah
