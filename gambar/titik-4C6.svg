@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="sans-serif" font-size="20">
+  <rect width="760" height="520" fill="#1f8a4c"/>
+  <text x="380" y="34" text-anchor="middle" fill="#fff" font-weight="bold">Sisi bawah board, sekitar titik 4C6 (tidak berskala)</text>
+  <g fill="none" stroke="#fff" stroke-width="3">
+    <rect x="230" y="80" width="110" height="46"/><rect x="400" y="70" width="46" height="70"/><rect x="452" y="70" width="46" height="70"/>
+    <rect x="275" y="196" width="110" height="56" rx="14"/>
+    <rect x="80" y="196" width="46" height="90"/><rect x="180" y="196" width="46" height="90"/>
+    <rect x="350" y="280" width="50" height="90"/><rect x="450" y="280" width="50" height="90" rx="10"/>
+    <rect x="160" y="330" width="130" height="56" rx="10"/><rect x="110" y="400" width="200" height="90"/>
+  </g>
+  <g fill="#c9c9c9"><circle cx="258" cy="103" r="11"/><circle cx="312" cy="103" r="11"/><rect x="180" y="342" width="30" height="32"/><rect x="242" y="342" width="30" height="32"/><rect x="364" y="290" width="22" height="22"/><rect x="364" y="338" width="22" height="22"/>
+    <circle cx="303" cy="224" r="12"/><circle cx="357" cy="224" r="12"/></g>
+  <g fill="#c98b4a"><rect x="90" y="215" width="26" height="52"/><rect x="462" y="80" width="26" height="50"/><rect x="462" y="298" width="26" height="54"/></g>
+  <g fill="#222"><rect x="190" y="215" width="26" height="52"/><rect x="410" y="80" width="26" height="50"/></g>
+  <g fill="#fff"><text x="262" y="164">4R20</text><text x="396" y="232" font-weight="bold">4C6</text><text x="48" y="186">4C5</text><text x="176" y="186">4R21</text><text x="408" y="338" font-size="16">4R22</text><text x="508" y="332">4C13</text><text x="100" y="365">1C41</text><text x="190" y="452">1U7</text><text x="506" y="112">4R12 / 4C1</text></g>
+  <ellipse cx="330" cy="224" rx="62" ry="36" fill="none" stroke="#f22" stroke-width="6"/>
+  <path d="M550 194L480 194L396 208" fill="none" stroke="#ff0" stroke-width="4"/>
+  <g fill="#ff0" font-weight="bold"><text x="560" y="180">Hubungkan dua</text><text x="560" y="212">titik ini</text></g>
+</svg>

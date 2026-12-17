@@ -1,0 +1,247 @@
+05:21:18 ~~~~..........................................................................set vcck to 1120 mv
+05:21:18 set vddee to 1000 mv
+05:21:23 ~~~~..........................................................................set vcck to 1120 mv
+05:21:23 set vddee to 1000 mv
+05:21:28 ~~~~..........................................................................set vcck to 1120 mv
+05:21:28 set vddee to 1000 mv
+05:21:33 ~~~~.........................................................................................set vcck to 1120 mv
+05:21:33 set vddee to 1000 mv
+05:21:34 U-Boot 2015.01 (Aug 15 2018 - 12:27:30)
+05:21:34 DRAM:  2 GiB
+05:21:34 Relocation Offset is: 76ec9000
+05:21:34 gpio: pin GPIOAO_6 (gpio 106) value is 0
+05:21:34 gpio: pin GPIOH_8 (gpio 57) value is 1
+05:21:34 gpio: pin GPIOH_9 (gpio 58) value is 0
+05:21:34 gpio: pin GPIOAO_9 (gpio 109) value is 0
+05:21:34 gpio: pin GPIOAO_5 (gpio 105) value is 1
+05:21:34 register usb cfg[0][1] = 0000000077f5f9d8
+05:21:34 vpu: error: vpu: check dts: FDT_ERR_BADMAGIC, load default parameters
+05:21:34 vpu: clk_level = 7
+05:21:34 vpu: set clk: 666667000Hz, readback: 666660000Hz(0x300)
+05:21:34 vpp: vpp_init
+05:21:34 boot_device_flag : 1
+05:21:34 Nand PHY Ver:1.01.001.0006 (c) 2013 Amlogic Inc.
+05:21:34 init bus_cycle=6, bus_timing=7, system=5.0ns
+05:21:34 reset failed
+05:21:34 get_chip_type and ret:fffffffe
+05:21:34 get_chip_type and ret:fffffffe
+05:21:34 chip detect failed and ret:fffffffe
+05:21:34 nandphy_init failed and ret=0xfffffff1
+05:21:34 MMC:   aml_priv->desc_buf = 0x0000000073ec9dd0
+05:21:34 aml_priv->desc_buf = 0x0000000073ecc0f0
+05:21:34 SDIO Port B: 0, SDIO Port C: 1
+05:21:34 emmc/sd response timeout, cmd8, status=0x1ff2800
+05:21:34 emmc/sd response timeout, cmd55, status=0x1ff2800
+05:21:34 [mmc_init] mmc init success
+05:21:34 mmc read lba=0x14000, blocks=0x400
+05:21:34       Amlogic multi-dtb tool
+05:21:34       Multi dtb detected
+05:21:34 gpio: pin GPIOAO_6 (gpio 106) value is 0
+05:21:34 gpio: pin GPIOH_8 (gpio 57) value is 1
+05:21:34 gpio: pin GPIOH_9 (gpio 58) value is 0
+05:21:34 gpio: pin GPIOAO_9 (gpio 109) value is 0
+05:21:34 gpio: pin GPIOAO_5 (gpio 105) value is 1
+05:21:34 GPIOAO_4 value board_id_gpio = 0
+05:21:34 saradc: check dts: FDT_ERR_BADMAGIC, load default parameters
+05:21:34 -----board_version[9]
+05:21:34       unified board, board id adc = 9
+05:21:34 Fiberhome GPIOAO_4 power on!!!!!      Multi dtb tool version: v2 .
+05:21:34       Support 4 dtbs.
+05:21:34         aml_dt soc: gxl platform: p212 variant: 2gs
+05:21:34         dtb 0 soc: gxl   plat: p212   vari: 1g
+05:21:34         dtb 1 soc: gxl   plat: p212   vari: 1gs
+05:21:34         dtb 2 soc: gxl   plat: p212   vari: 2g
+05:21:34         dtb 3 soc: gxl   plat: p212   vari: 2gs
+05:21:34       Find match dtb: 3
+05:21:34 start dts,buffer=0000000073ece970,dt_addr=0000000073eeb970
+05:21:34 parts: 12
+05:21:34 00:      logo	0000000002000000 1
+05:21:34 01:  recovery	0000000002000000 1
+05:21:34 02:       rsv	0000000000800000 1
+05:21:34 03:       tee	0000000000800000 1
+05:21:34 04:     crypt	0000000002000000 1
+05:21:34 05:      misc	0000000002000000 1
+05:21:34 06: instaboot	0000000020000000 1
+05:21:34 07:      boot	0000000002000000 1
+05:21:34 08:    system	0000000080000000 1
+05:21:34 09:     cache	0000000020000000 2
+05:21:34 10:    params	0000000000800000 4
+05:21:34 11:      data	ffffffffffffffff 4
+05:21:34 get_dtb_struct: Get emmc dtb OK!
+05:21:34 overide_emmc_partition_table: overide cache
+05:21:34 [mmc_get_partition_table] skip partition cache.
+05:21:35 Partition table get from SPL is :
+05:21:35         name                        offset              size              flag
+05:21:35 ===================================================================================
+05:21:35    0: bootloader                         0            400000                  0
+05:21:35    1: reserved                     2400000           4000000                  0
+05:21:35    2: cache                        6c00000          20000000                  2
+05:21:35    3: env                         27400000            800000                  0
+05:21:35    4: logo                        28400000           2000000                  1
+05:21:35    5: recovery                    2ac00000           2000000                  1
+05:21:35    6: rsv                         2d400000            800000                  1
+05:21:35    7: tee                         2e400000            800000                  1
+05:21:35    8: crypt                       2f400000           2000000                  1
+05:21:35    9: misc                        31c00000           2000000                  1
+05:21:35   10: instaboot                   34400000          20000000                  1
+05:21:35   11: boot                        54c00000           2000000                  1
+05:21:35   12: system                      57400000          80000000                  1
+05:21:35   13: params                      d7c00000            800000                  4
+05:21:35   14: data                        d8c00000          f9400000                  4
+05:21:35 mmc read lba=0x12000, blocks=0x2
+05:21:35 mmc read lba=0x12002, blocks=0x2
+05:21:35 mmc_read_partition_tbl: mmc read partition OK!
+05:21:35 eMMC/TSD partition table have been checked OK!
+05:21:35 mmc env offset: 0x27400000
+05:21:35 In:    serial
+05:21:35 Out:   serial
+05:21:35 Err:   serial
+05:21:35 reboot_mode=cold_boot
+05:21:35 board_late_init,defenv!
+05:21:35 hpd_state=0
+05:21:35 cvbs performance type = 6, table = 1
+05:21:35 [store]To run cmd[emmc dtb_read 0x1000000 0x40000]
+05:21:35 read emmc dtb
+05:21:35       Amlogic multi-dtb tool
+05:21:35       Multi dtb detected
+05:21:35 gpio: pin GPIOAO_6 (gpio 106) value is 0
+05:21:35 gpio: pin GPIOH_8 (gpio 57) value is 1
+05:21:35 gpio: pin GPIOH_9 (gpio 58) value is 0
+05:21:35 gpio: pin GPIOAO_9 (gpio 109) value is 0
+05:21:35 gpio: pin GPIOAO_5 (gpio 105) value is 1
+05:21:35 GPIOAO_4 value board_id_gpio = 0
+05:21:35 saradc: check dts: FDT_ERR_BADMAGIC, load default parameters
+05:21:35 -----board_version[9]
+05:21:35       unified board, board id adc = 9
+05:21:35 Fiberhome GPIOAO_4 power on!!!!!      Multi dtb tool version: v2 .
+05:21:35       Support 4 dtbs.
+05:21:35         aml_dt soc: gxl platform: p212 variant: 2gs
+05:21:35         dtb 0 soc: gxl   plat: p212   vari: 1g
+05:21:35         dtb 1 soc: gxl   plat: p212   vari: 1gs
+05:21:35         dtb 2 soc: gxl   plat: p212   vari: 2g
+05:21:35         dtb 3 soc: gxl   plat: p212   vari: 2gs
+05:21:35       Find match dtb: 3
+05:21:35 card in
+05:21:35 [mmc_init] mmc init success
+05:21:35 Device: SDIO Port B
+05:21:35 Manufacturer ID: 3
+05:21:35 OEM: 5344
+05:21:35 Name: ASTran Speed: 50000000
+05:21:35 Rd Block Len: 512
+05:21:35 SD version 3.0
+05:21:35 High Capacity: Yes
+05:21:35 Capacity: 29.2 GiB
+05:21:35 mmc clock: 40000000
+05:21:35 Bus Width: 4-bit
+05:21:35 Net:   dwmac.c9410000
+05:21:35 wipe_data=successful
+05:21:35 wipe_cache=successful
+05:21:35 upgrade_step=2
+05:21:35 [OSD]load fb addr from dts
+05:21:35 [OSD]failed to get fb addr for logo
+05:21:35 [OSD]use default fb_addr parameters
+05:21:35 [OSD]fb_addr for logo: 0x3d800000
+05:21:35 [OSD]load fb addr from dts
+05:21:35 [OSD]failed to get fb addr for logo
+05:21:35 [OSD]use default fb_addr parameters
+05:21:35 [OSD]fb_addr for logo: 0x3d800000
+05:21:35 [CANVAS]canvas init
+05:21:35 [CANVAS]addr=0x3d800000 width=3840, height=2160
+05:21:35 amlkey_init() enter!
+05:21:35 [EFUSE_MSG]keynum is 4
+05:21:35 [KM]Error:f[key_manage_query_size]L507:key[deviceid] not programed yet
+05:21:35 gpio: pin GPIOAO_2 (gpio 102) value is 1
+05:21:35 InUsbBurn
+05:21:36 noSof
+05:21:36 Hit Enter or space or Ctrl+C key to stop autoboot -- :  1 ??? 0
+05:21:36 Device: SDIO Port B
+05:21:36 Manufacturer ID: 3
+05:21:36 OEM: 5344
+05:21:36 Name: ASTran Speed: 50000000
+05:21:36 Rd Block Len: 512
+05:21:36 SD version 3.0
+05:21:36 High Capacity: Yes
+05:21:36 Capacity: 29.2 GiB
+05:21:36 mmc clock: 40000000
+05:21:36 Bus Width: 4-bit
+05:21:36 reading s905_autoscript
+05:21:36 1351 bytes read in 4 ms (329.1 KiB/s)
+05:21:36 ## Executing script at 01020000
+05:21:36 start amlogic old u-boot
+05:21:36 reading boot_android
+05:21:36 ** Unable to read file boot_android **
+05:21:36 ** Bad device usb 0 **
+05:21:36 reading u-boot.ext
+05:21:36 606670 bytes read in 38 ms (15.2 MiB/s)
+05:21:36 ## Starting application at 0x01000000 ...
+05:21:36 U-Boot 2021.04-00056-g13ac02db31-dirty (Apr 28 2021 - 22:52:02 +0800) p212
+05:21:36 Model: Amlogic Meson GXL (S905X) P212 Development Board
+05:21:36 SoC:   Amlogic Meson GXL (S905X) Revision 21:c (84:2)
+05:21:36 DRAM:  2 GiB
+05:21:36 MMC:   mmc@70000: 0, mmc@72000: 1, mmc@74000: 2
+05:21:36 Loading Environment from nowhere... OK
+05:21:36 In:    serial
+05:21:36 Out:   serial
+05:21:36 Err:   serial
+05:21:36 Net:   eth0: ethernet@c9410000
+05:21:38 ??? 0
+05:21:38 starting USB...
+05:21:38 Bus usb@c9000000: dwc3_meson_gxl_get_phys: usb2 ports: 2
+05:21:38 Register 2000140 NbrPorts 2
+05:21:38 Starting the controller
+05:21:38 USB XHCI 1.00
+05:21:39 1 USB Device(s) found
+05:21:39        scanning usb for storage devices... 0 Storage Device(s) found
+05:21:39 Device 0: unknown device
+05:21:40 Card did not respond to voltage select! : -110
+05:21:40 switch to partitions #0, OK
+05:21:40 mmc1 is current device
+05:21:40 Scanning mmc 1:1...
+05:21:40 Found /extlinux/extlinux.conf
+05:21:40 Retrieving file: /extlinux/extlinux.conf
+05:21:40 453 bytes read in 3 ms (147.5 KiB/s)
+05:21:40 1:	Armbian
+05:21:40 Retrieving file: /uInitrd
+05:21:40 18024896 bytes read in 786 ms (21.9 MiB/s)
+05:21:40 Retrieving file: /zImage
+05:21:42 42770944 bytes read in 1859 ms (21.9 MiB/s)
+05:21:42 append: root=UUID=8b01711a-0e73-4329-8473-1750268ae0db rootflags=data=writeback rw rootwait rootfstype=ext4 console=ttyAML0,115200n8 console=tty0 no_console_suspend consoleblank=0 fsck.fix=yes fsck.repair=yes net.ifnames=0 max_loop=128 loglevel=1 voutmode=hdmi disablehpd=false overscan=100 sdrmode=auto video=HDMI-A-1:1920x1080@60e plymouth.enable=0
+05:21:42 Retrieving file: /dtb/amlogic/meson-gxl-s905x-p212.dtb
+05:21:42 40965 bytes read in 10 ms (3.9 MiB/s)
+05:21:42 ## Loading init Ramdisk from Legacy Image at 13000000 ...
+05:21:42    Image Name:   uInitrd
+05:21:42    Image Type:   AArch64 Linux RAMDisk Image (gzip compressed)
+05:21:42    Data Size:    18024832 Bytes = 17.2 MiB
+05:21:42    Load Address: 00000000
+05:21:42    Entry Point:  00000000
+05:21:42    Verifying Checksum ... OK
+05:21:42 ## Flattened Device Tree blob at 08008000
+05:21:42    Booting using the fdt blob at 0x8008000
+05:21:42    Loading Ramdisk to 7ce1a000, end 7df4a980 ... OK
+05:21:42    Loading Device Tree to 000000007ce0c000, end 000000007ce19004 ... OK
+05:21:42 Starting kernel ...
+05:21:56 [   13.405022] EXT4-fs (mmcblk1p2): re-mounted 8b01711a-0e73-4329-8473-1750268ae0db.
+05:21:56 [   13.412917] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+05:21:56 [   13.419182] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+05:21:56 [   13.431829] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+05:21:56 [   13.446387] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+05:21:56 [   13.450671] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+05:21:56 [   13.463747] systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+05:21:56 [   13.471910] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+05:21:56 [   13.482976] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+05:21:56 [   13.517167] systemd[1]: Starting armbian-console-loglevel.service - Armbian console log level from kernel command line...
+05:21:56 [   13.531604] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+05:21:56 [   13.606120] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+05:21:56 [   13.609431] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+05:22:11 armbian login: root (automatic login)
+05:22:13     _             _    _                             __  __ _    _      _
+05:22:13    /_\  _ _ _ __ | |__(_)__ _ _ _ ___ _  _ _ _  ___ / _|/ _(_)__(_)__ _| |
+05:22:13   / _ \| '_| '  \| '_ \ / _` | ' \___| || | ' \/ _ \  _|  _| / _| / _` | |
+05:22:13  /_/ \_\_| |_|_|_|_.__/_\__,_|_||_|   \_,_|_||_\___/_| |_| |_\__|_\__,_|_|
+05:22:13  v27.02.0 for s905x running Armbian Linux 6.12.122-ophub
+05:22:13  Packages:     Debian stable (trixie)
+05:22:13  Performance:
+05:22:13  Load:         87%           	 Uptime:         1m
+05:22:13  Memory usage: 15% of 1.87G
+05:22:13  CPU temp:     45°C           	 Usage of /:   68% of 2.9G
+05:22:21 Press Enter to start the first login setup on this console.

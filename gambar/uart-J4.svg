@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="sans-serif" font-size="18">
+  <rect width="760" height="400" fill="#fff"/>
+  <rect x="30" y="50" width="130" height="320" rx="8" fill="#1f7a45"/>
+  <text x="95" y="36" text-anchor="middle" font-weight="bold">STB: J4</text>
+  <rect x="50" y="65" width="44" height="290" fill="none" stroke="#fff" stroke-width="3"/>
+  <g fill="#3a1c00" stroke="#d99a5b" stroke-width="5">
+    <circle cx="72" cy="90" r="12"/><circle cx="72" cy="150" r="12"/><circle cx="72" cy="210" r="12"/><circle cx="72" cy="270" r="12"/><circle cx="72" cy="330" r="12"/>
+  </g>
+  <g fill="#fff" font-weight="bold"><text x="104" y="96">NA</text><text x="104" y="156">GND</text><text x="104" y="216">RX</text><text x="104" y="276">TX</text><text x="104" y="336">VCC</text></g>
+  <g stroke-width="5" fill="none">
+    <path d="M160 150H470" stroke="#222"/><path d="M160 210H470" stroke="#1a8f1a"/><path d="M160 270H470" stroke="#1f4fd8"/>
+  </g>
+  <text x="180" y="97" fill="#777">tidak dipakai</text>
+  <text x="180" y="337" fill="#c00" font-weight="bold">JANGAN disambung</text>
+  <rect x="470" y="50" width="260" height="320" rx="8" fill="#eef3ee" stroke="#888"/>
+  <text x="600" y="36" text-anchor="middle" font-weight="bold">Raspberry Pi: GPIO</text>
+  <text x="485" y="97" fill="#c00">pin 2 dan 4 = 5V, hindari</text>
+  <text x="485" y="156">pin 6 = GND</text><text x="485" y="216">pin 8 = TXD (GPIO14)</text><text x="485" y="276">pin 10 = RXD (GPIO15)</text>
+  <text x="485" y="337" fill="#777">level 3,3V, 115200 8N1</text>
+</svg>

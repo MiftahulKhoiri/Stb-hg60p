@@ -1,0 +1,6 @@
+unduhan/
+cadangan*/
+*.img
+*.img.gz
+*.nmconnection
+__pycache__/
